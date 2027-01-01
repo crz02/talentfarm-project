@@ -65,7 +65,7 @@ function dashboard(rows,u,user){
  const jobs=rows.map(j=>({...j,d:JSON.parse(j.data)})).filter(({d,id})=>[id.slice(0,8),d.label,d.device,d.part,d.fault,d.quote?.work].join(' ').toLowerCase().includes(q.toLowerCase()))
  let closed=j=>['Completed','Cancelled','Returned'].includes(j.d.state)
  let filters={all:['All',()=>true],active:['Active',j=>!closed(j)],ready:['Pickups',j=>['Ready','Declined'].includes(j.d.state)],closed:['Closed',closed]}
- const url=k=>'/?tab='+k+'&q='+encodeURIComponent(q)
+ const url=k=>'#/?tab='+k+'&q='+encodeURIComponent(q)
  let list=jobs.filter((filters[tab]||filters.all)[1])
  return `<section class="hero"><div><h1>My repairs</h1><p>Track quotes, pickup and warranty details. Your repairs stay in this browser on this device.</p><div class="actions"><a class="btn" href="#/new">＋ New repair</a><a class="btn alt" href="#/help">How it works</a></div></div>${art}</section>
  <div class="row"><h2>Repair inbox</h2><form class="row" style="flex-wrap:nowrap;max-width:100%"><input type="hidden" name="tab" value="${esc(tab)}"><input type="search" style="margin:0" aria-label="Search repairs" placeholder="Device, part or name" name="q" value="${esc(q)}"><button class="alt">Search</button></form></div>
